@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cafe D Arabica | Reservation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .section-title {
+            color: #6f4e37;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: none;
+            z-index: 999;
+            background: #6f4e37;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        footer {
+            background: #6f4e37;
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar with Bootstrap Icons -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Cafe D Arabica</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="bi bi-house-door"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="menu.html"><i class="bi bi-cup-hot"></i> Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html"><i class="bi bi-people"></i> About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gallery.html"><i class="bi bi-images"></i> Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="reservation.html"><i class="bi bi-calendar-check"></i> Reservation</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html"><i class="bi bi-envelope"></i> Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Reservation Form -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center">Reserve a Table</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <form id="reservation-form" onsubmit="return validateReservation(event)">
+                        <div class="mb-3">
+                            <label for="res-name" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="res-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="res-email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="res-email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="res-date" class="form-label">Date</label>
+                            <input type="date" class="form-control" id="res-date" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="res-time" class="form-label">Time</label>
+                            <input type="time" class="form-control" id="res-time" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="res-guests" class="form-label">Number of Guests</label>
+                            <input type="number" class="form-control" id="res-guests" min="1" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100"><i class="bi bi-calendar-check"></i> Reserve Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" onclick="backToTop()" title="Back to Top">&#8679;</button>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            &copy; 2025 Cafe D Arabica. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS & Reservation JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Back to Top Button
+        window.onscroll = function() {
+            document.getElementById("backToTop").style.display = 
+                (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) ? "block" : "none";
+        };
+        function backToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Reservation Form Validation
+        function validateReservation(e) {
+            e.preventDefault();
+            let name = document.getElementById('res-name').value.trim();
+            let email = document.getElementById('res-email').value.trim();
+            let date = document.getElementById('res-date').value;
+            let time = document.getElementById('res-time').value;
+            let guests = document.getElementById('res-guests').value;
+            let error = '';
+            if (!name) error += 'Name is required.\n';
+            if (!email || !/^\S+@\S+\.\S+$/.test(email)) error += 'Valid email is required.\n';
+            if (!date) error += 'Date is required.\n';
+            if (!time) error += 'Time is required.\n';
+            if (!guests || guests < 1) error += 'Number of guests is required.\n';
+            if (error) {
+                alert(error);
+                return false;
+            } else {
+                alert('Reservation submitted! We look forward to seeing you.');
+                document.getElementById('reservation-form').reset();
+                return false;
+            }
+        }
+    </script>
+</body>
+</html>
